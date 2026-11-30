@@ -85,7 +85,11 @@ IMGS     = os.path.join(DIR, "img")
 MARCOS   = {"inodoros": "marco_inodoros.png",
             "envio_gratis": "marco_envio_gratis.png",
             "envio_dia": "marco_envio_dia.png",
-            "bf": "marco_bf.png"}
+            # La clave entra en el hash del nombre de archivo. Al cambiar el
+            # texto del marco ("Del 25 al 29" -> "Ultimo dia") hay que cambiarla
+            # tambien, o las fotos ya horneadas se dan por buenas y nadie ve el
+            # marco nuevo.
+            "bf30": "marco_bf.png"}
 # Que conjunto arma cada categoria de la tienda. Lo que no figura cae en "resto".
 # El orden manda: un producto que este en dos categorias se queda con el primer
 # conjunto de esta lista, no con el primero que devuelva la tienda.
@@ -290,7 +294,7 @@ def main():
             continue
         # En Black Friday los tres conjuntos comparten marco. "diamadre" sigue sin
         # marco: ahi el arte lo dibuja la plantilla de imagen de Meta.
-        marco = "bf" if (bf and conjunto != "diamadre") else MARCO_POR_CONJUNTO[conjunto]
+        marco = "bf30" if (bf and conjunto != "diamadre") else MARCO_POR_CONJUNTO[conjunto]
 
         # La categoria va etiquetada en todas las filas aunque hoy nadie la use:
         # abrir una linea en el futuro tiene que ser crear un conjunto, no volver
