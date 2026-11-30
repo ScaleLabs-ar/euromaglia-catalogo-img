@@ -116,7 +116,7 @@ HILOS, REINTENTOS = 3, 6
 # vuelve a su marco de siempre: las fotos viejas siguen en img/, asi que no hay
 # que volver a hornear nada.
 BF_INICIO = datetime.datetime(2026, 11, 25, 12, 0, tzinfo=datetime.timezone(datetime.timedelta(hours=-3)))
-BF_FIN    = datetime.datetime(2026, 11, 29, 23, 59, 59, tzinfo=datetime.timezone(datetime.timedelta(hours=-3)))
+BF_FIN    = datetime.datetime(2026, 11, 30, 23, 59, 59, tzinfo=datetime.timezone(datetime.timedelta(hours=-3)))
 
 
 def bf_vigente():
