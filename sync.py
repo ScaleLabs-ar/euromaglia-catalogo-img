@@ -89,7 +89,9 @@ MARCOS   = {"inodoros": "marco_inodoros.png",
             # texto del marco ("Del 25 al 29" -> "Ultimo dia") hay que cambiarla
             # tambien, o las fotos ya horneadas se dan por buenas y nadie ve el
             # marco nuevo.
-            "bf30": "marco_bf.png"}
+            "bf30": "marco_bf.png",
+            "nav30": "marco_nav_30.png",
+            "nav50": "marco_nav_50.png"}
 # Que conjunto arma cada categoria de la tienda. Lo que no figura cae en "resto".
 # El orden manda: un producto que este en dos categorias se queda con el primer
 # conjunto de esta lista, no con el primero que devuelva la tienda.
@@ -113,6 +115,87 @@ EXCLUIR_NOMBRE = re.compile(r"alfombra|pasto sint|operador evo", re.I)
 # aparece como Google en GA4. Este no.
 UTM      = "utm_source=facebook&utm_medium=paid_social&utm_campaign=catalogo_brandeado"
 HILOS, REINTENTOS = 3, 6
+
+# --- Navidad 2026 ------------------------------------------------------------
+# Del 7/12 21:00 al 24/12 23:59, hora de Buenos Aires. Misma ventana que el
+# snippet 55 del sitio, que es el que imprime "var PCT" en cada ficha.
+#
+# A diferencia de Black Friday, el marco NO es uno solo para todo el catalogo:
+# cada producto lleva el de SU descuento. El que no esta en la lista conserva
+# el marco que tiene siempre y queda fuera del anuncio.
+#
+# La lista sale del "var PCT = NN" de cada ficha, leido producto por producto
+# sobre los 89 del product-sitemap.xml el 08/12/2026. NO sale de la landing
+# /ofertas-navidad/ ni de la categoria: la landing incluye una ficha sin
+# descuento (Elisya) y omite una que si lo tiene (pasto sintetico GL-30, que
+# ademas esta excluido de este catalogo desde el 15/09).
+#
+# Pasada la ventana esto se apaga solo y cada conjunto vuelve a su marco de
+# siempre. Las fotos viejas siguen en img/: no hay que volver a hornear nada.
+# Es lo unico que hace que el descuento no quede horneado para siempre.
+NAV_INICIO = datetime.datetime(2026, 12, 7, 21, 0, tzinfo=datetime.timezone(datetime.timedelta(hours=-3)))
+NAV_FIN    = datetime.datetime(2026, 12, 24, 23, 59, 59, tzinfo=datetime.timezone(datetime.timedelta(hours=-3)))
+PCT_POR_SLUG = {
+    "juego-comedor-exterior-onix-8-sillas": 50,
+    "juego-comedor-exterior-tanzanita-8-sillas": 50,
+    "mesa-rectangular-onix": 50,
+    "set-de-4-piezas-exterior-mesa-y-sofa-linea-jade": 50,
+    "set-de-4-piezas-exterior-mesa-y-sofa-linea-jade-2": 50,
+    "set-de-4-piezas-exterior-mesa-y-sofa-linea-zafiro": 50,
+    "set-de-4-piezas-exterior-mesa-y-sofa-linea-zafiro-2": 50,
+    "silla-de-exterior-coleccion-espinela-2": 50,
+    "bacha-75x45-acero-inoxidable-304-gris-grafito": 30,
+    "bacha-cocina-acero-inoxidable-304-oferta-especial": 30,
+    "bacha-cocina-acero-inoxidable304-nanotecnologia-inteligente": 30,
+    "bacha-cocina-acero-inoxidable304-nanotecnologia-inteligente-80x45": 30,
+    "bacha-cocina-acero-inoxidable304-nanotecnologia-inteligente-lluvias-regulables": 30,
+    "bacha-cocina-acero-inoxidable304-nanotecnologia-inteligente-lluvias-regulables-2": 30,
+    "columna-de-ducha-inteligente-alya-estilo-escocesa": 30,
+    "columna-ducha-gris-metalizado-4-funciones-euromaglia-home": 30,
+    "columna-ducha-inteligente-con-pantalla-digital-2": 30,
+    "columna-ducha-inteligente-estilo-escocesa-modelo-1440": 30,
+    "ducha-galene-cromo": 30,
+    "ducha-galene-gun-grey": 30,
+    "ducha-inteligente-columna-premium-estilo-escocesa": 30,
+    "ducha-inteligente-con-tres-regaderas-y-botonera": 30,
+    "ducha-inteligente-hyron-griferia-desmontable-luces-led": 30,
+    "ducha-inteligente-imperia-luz-led-pantalla-digital": 30,
+    "ducha-inteligente-luces-led-funcion-estilo-escocesa": 30,
+    "ducha-inteligente-lumia-griferia-desmontable": 30,
+    "ducha-inteligente-regadera-desmontable-y-estante": 30,
+    "ducha-inteligente-regadera-desmontable-y-estante-2": 30,
+    "ducha-serene-premium-cromo-laton": 30,
+    "ducha-serene-premium-gris-oscuro-laton": 30,
+    "grifera-canilla-monocomando-fra-caliente-modelo-corto": 30,
+    "grifera-canilla-monocomando-fra-caliente-modelo-corto-2": 30,
+    "griferia-canilla-monocomando-fria-caliente-modelo-largo": 30,
+    "griferia-canilla-monocomando-fria-caliente-modelo-largo-2": 30,
+    "griferia-euromaglia-home-31114-monocomando-bidet": 30,
+    "griferia-euromaglia-home-31114-monocomando-bidet-2": 30,
+    "griferia-inteligente-desmontable-tablero-digital-3-funciones": 30,
+    "griferia-inteligente-desmontable-tablero-digital-3-funciones-2": 30,
+    "griferia-inteligente-desmontable-tablero-digital-y-cascada": 30,
+    "griferia-inteligente-desmontable-tablero-digital-y-cascada-2": 30,
+    "griferia-inteligente-desmontable-tablero-digital-y-lluvia-2": 30,
+    "griferia-inteligente-giratoria-monocomando-desmontable": 30,
+    "griferia-monocomando-desmontable-con-tablero-digital": 30,
+    "griferia-monocomando-desmontable-con-tablero-digital-2": 30,
+    "inodoro-inteligente-bidet-incorporado-y-aromaterapia-sterion": 30,
+    "inodoro-inteligente-descarga-automatica-y-bidet-incorporado-lambo-high": 30,
+    "mesa-de-centro-inteligente-con-refrigerador-y-congelador-135-euromaglia": 30,
+    "mesa-de-centro-inteligente-con-refrigerador-y-congelador-90-euromaglia": 30,
+    "pasto-sintetico-gl-30": 30,
+}
+
+
+def nav_vigente():
+    return NAV_INICIO <= datetime.datetime.now(datetime.timezone.utc) <= NAV_FIN
+
+
+def slug_de(url):
+    m = re.search(r"/product(?:o)?/([^/?#]+)", url or "")
+    return m.group(1) if m else ""
+
 
 # --- Black Friday 2026 -------------------------------------------------------
 # Del 25/11 12:00 al 29/11 23:59, hora de Buenos Aires. Mismas fechas que el
@@ -254,6 +337,11 @@ def main():
     bf = bf_vigente()
     print("Black Friday:", "VIGENTE — marco unico para todo el catalogo" if bf
           else f"fuera de ventana ({BF_INICIO:%d/%m %H:%M} a {BF_FIN:%d/%m %H:%M})")
+    nav = nav_vigente()
+    print("Navidad:", f"VIGENTE — marco por producto sobre {len(PCT_POR_SLUG)} slugs" if nav
+          else f"fuera de ventana ({NAV_INICIO:%d/%m %H:%M} a {NAV_FIN:%d/%m %H:%M})")
+    if nav and bf:
+        sys.exit("ERROR: Black Friday y Navidad vigentes a la vez — revisar las ventanas.")
 
     cats_por_id = mapa_categorias()
     padres = {p["id"]: p for p in todos()}
@@ -294,7 +382,13 @@ def main():
             continue
         # En Black Friday los tres conjuntos comparten marco. "diamadre" sigue sin
         # marco: ahi el arte lo dibuja la plantilla de imagen de Meta.
-        marco = "bf30" if (bf and conjunto != "diamadre") else MARCO_POR_CONJUNTO[conjunto]
+        # Navidad pisa al marco de siempre SOLO en los productos de la lista, y
+        # con el porcentaje de cada uno. Fuera de la lista no se toca nada.
+        pct_nav = PCT_POR_SLUG.get(slug_de(p.get("permalink", ""))) if nav else None
+        if pct_nav:
+            marco = f"nav{pct_nav}"
+        else:
+            marco = "bf30" if (bf and conjunto != "diamadre") else MARCO_POR_CONJUNTO[conjunto]
 
         # La categoria va etiquetada en todas las filas aunque hoy nadie la use:
         # abrir una linea en el futuro tiene que ser crear un conjunto, no volver
@@ -357,7 +451,12 @@ def main():
             # En BF el marco ya dice "25% OFF transferencia". El sello mide otra
             # cosa (lista contra precio actual), y dos porcentajes distintos en la
             # misma foto se leen como un error.
-            "_pct": 0 if (conjunto == "diamadre" or bf) else
+            # En Navidad el marco ya dice "30% OFF por transferencia" con el
+            # numero de ESE producto. El sello mide otra cosa (precio de lista
+            # contra precio actual de la tienda) y los dos numeros casi nunca
+            # coinciden: dos porcentajes distintos en la misma foto se leen
+            # como un error.
+            "_pct": 0 if (conjunto == "diamadre" or bf or pct_nav) else
                     ((lambda d: d if d >= DESCUENTO_MIN else 0)(round((1 - actual / regular) * 100))
                      if regular else 0),
         })

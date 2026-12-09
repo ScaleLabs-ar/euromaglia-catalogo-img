@@ -19,7 +19,28 @@ import numpy as np
 from PIL import Image
 
 LIENZO = 1080
-TOP, BOT = 100, 996        # banda libre entre la barra y el pie del marco
+# Banda libre entre la barra del logo y el pie. NO va fija: cada marco tiene la
+# suya y la de Navidad mide 10px menos (pie de 94px en vez de 84). Con el valor
+# viejo la foto se metia debajo del pie y le comia una franja, que es como se
+# partia al medio el sello "Garantia estructural 5 anos" que varias fotos del
+# cliente traen horneado en la esquina. Se mide del canal alfa del propio marco.
+TOP, BOT = 100, 996        # respaldo si el marco no se puede medir
+_BANDAS = {}
+
+
+def bandas(marco):
+    """Primera y ultima fila del marco que NO son opacas de lado a lado."""
+    clave = id(marco)
+    if clave not in _BANDAS:
+        alfa = np.asarray(marco.convert("RGBA"))[..., 3]
+        opaca = (alfa > 200).mean(axis=1) > 0.98
+        top, bot = 0, len(opaca) - 1
+        while top < len(opaca) and opaca[top]:
+            top += 1
+        while bot > top and opaca[bot]:
+            bot -= 1
+        _BANDAS[clave] = (top, bot + 1) if bot > top else (TOP, BOT)
+    return _BANDAS[clave]
 UA = {
     "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) "
                   "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126 Safari/537.36",
@@ -130,6 +151,7 @@ def extender(pil, ancho=LIENZO, alto=None, tira=56):
 
 def hornear(foto, marco):
     """La foto ENTERA dentro de la banda libre, con los costados completados."""
+    TOP, BOT = bandas(marco)
     banda = BOT - TOP
     f = extender(cubrir(foto.convert("RGB"), banda), LIENZO, banda)
     lienzo = Image.new("RGB", (LIENZO, LIENZO))
