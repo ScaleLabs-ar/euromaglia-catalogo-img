@@ -90,8 +90,10 @@ MARCOS   = {"inodoros": "marco_inodoros.png",
             # tambien, o las fotos ya horneadas se dan por buenas y nadie ve el
             # marco nuevo.
             "bf30": "marco_bf.png",
-            "nav30": "marco_nav_30.png",
-            "nav50": "marco_nav_50.png"}
+            # 01/01/2027: la promo se extendio al 06/01 y el arte cambio de
+            # fecha. Clave nueva, o las fotos ya horneadas se dan por buenas.
+            "nav30e": "marco_nav_30_e.png",
+            "nav50e": "marco_nav_50_e.png"}
 # Que conjunto arma cada categoria de la tienda. Lo que no figura cae en "resto".
 # El orden manda: un producto que este en dos categorias se queda con el primer
 # conjunto de esta lista, no con el primero que devuelva la tienda.
@@ -117,7 +119,8 @@ UTM      = "utm_source=facebook&utm_medium=paid_social&utm_campaign=catalogo_bra
 HILOS, REINTENTOS = 3, 6
 
 # --- Navidad 2026 ------------------------------------------------------------
-# Del 7/12 21:00 al 24/12 23:59, hora de Buenos Aires. Misma ventana que el
+# Del 7/12 21:00 al 6/1 23:59, hora de Buenos Aires (extendida el 01/01/2027:
+# la tienda paso la promo a "Ofertas Fiestas" hasta el 06/01). Misma ventana que el
 # snippet 55 del sitio, que es el que imprime "var PCT" en cada ficha.
 #
 # A diferencia de Black Friday, el marco NO es uno solo para todo el catalogo:
@@ -134,7 +137,7 @@ HILOS, REINTENTOS = 3, 6
 # siempre. Las fotos viejas siguen en img/: no hay que volver a hornear nada.
 # Es lo unico que hace que el descuento no quede horneado para siempre.
 NAV_INICIO = datetime.datetime(2026, 12, 7, 21, 0, tzinfo=datetime.timezone(datetime.timedelta(hours=-3)))
-NAV_FIN    = datetime.datetime(2026, 12, 24, 23, 59, 59, tzinfo=datetime.timezone(datetime.timedelta(hours=-3)))
+NAV_FIN    = datetime.datetime(2027, 1, 6, 23, 59, 59, tzinfo=datetime.timezone(datetime.timedelta(hours=-3)))
 PCT_POR_SLUG = {
     "juego-comedor-exterior-onix-8-sillas": 50,
     "juego-comedor-exterior-tanzanita-8-sillas": 50,
@@ -386,7 +389,7 @@ def main():
         # con el porcentaje de cada uno. Fuera de la lista no se toca nada.
         pct_nav = PCT_POR_SLUG.get(slug_de(p.get("permalink", ""))) if nav else None
         if pct_nav:
-            marco = f"nav{pct_nav}"
+            marco = f"nav{pct_nav}e"
         else:
             marco = "bf30" if (bf and conjunto != "diamadre") else MARCO_POR_CONJUNTO[conjunto]
 
